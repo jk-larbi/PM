@@ -274,7 +274,7 @@
       const button=event.currentTarget;
       if(button.dataset.granted==='true'){
         document.body.classList.remove('pre-scan');try{localStorage.setItem('priscilla-scan-passed','1')}catch{}
-        document.querySelector('.cover-art').scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'center'});return
+        document.querySelector('#editorial').scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'start'});return
       }
       button.disabled=true;button.textContent='Scanning...';scanner.classList.add('scanning');
       document.querySelector('#checkpoint-result').textContent='';scannerLines.forEach(line=>line.classList.remove('checked'));
