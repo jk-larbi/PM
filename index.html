@@ -252,7 +252,7 @@
       <button class="surprise-action prank-return" id="prank-close" type="button">ALRIGHT, I'LL BE BACK 😂</button>
       <div class="prank-sprinkles" id="prank-sprinkles" aria-hidden="true"></div>
     </section>
-  </div>  <audio id="soundtrack" src="assets/do-survive-mi-amore.mp3" preload="metadata" loop></audio>
+  </div>  <audio id="soundtrack" src="assets/do-survive-mi-amore.mp3" preload="auto" autoplay playsinline loop></audio>
   <div class="sound-prompt" id="sound-prompt" role="status">Your soundtrack is ready whenever you are.</div>
   <div class="sound-dock" id="sound-dock" aria-label="Soundtrack controls"><button class="sound-button" id="play-button" type="button" aria-label="Play soundtrack">♫ <span id="play-label">Play soundtrack</span></button><button class="sound-button secondary" id="mute-button" type="button" aria-label="Mute soundtrack" aria-pressed="false">Mute</button><span class="sound-state" id="sound-state" aria-live="polite"><i class="sound-dot" aria-hidden="true"></i><span id="state-label">Sound off</span></span></div>
 
@@ -557,14 +557,19 @@
     montage.addEventListener('play',reflectAudio);montage.addEventListener('ended',()=>{if(soundtrackBeforeMontage){soundtrackBeforeMontage=false;if(!audio.muted)startMusic()}reflectAudio()});
     playButton.addEventListener('click',()=>{if(montage&&!montage.paused&&!montage.ended){montage.pause();return}audio.paused?startMusic():pauseMusic()});
     muteButton.addEventListener('click',()=>{audio.muted=!audio.muted;montage.muted=audio.muted;reflectAudio()});
-    ['pointerdown','keydown','touchstart'].forEach(type=>document.addEventListener(type,()=>{
-      if(audio.paused&&audio.readyState>=2)startMusic();
-    },{once:true,passive:true}));
+    // Browsers may block audible autoplay. Retry immediately on the
+    // visitor's first real interaction, even if the audio is still loading.
+    let interactionRetryUsed=false;
+    function retrySoundtrackOnInteraction(){
+      if(interactionRetryUsed)return;
+      interactionRetryUsed=true;
+      if(audio.paused)startMusic();
+    }
+    ['pointerdown','keydown','touchstart'].forEach(type=>document.addEventListener(type,retrySoundtrackOnInteraction,{once:true,passive:true}));
     audio.addEventListener('play',reflectAudio);audio.addEventListener('pause',reflectAudio);audio.addEventListener('volumechange',reflectAudio);audio.addEventListener('error',()=>{prompt.textContent='The soundtrack could not load. Please try opening the site again.';prompt.classList.add('show');stateLabel.textContent='Sound unavailable'});
     reflectAudio();
-    // Try to begin the supplied soundtrack as soon as the page opens.
-    // Browsers may block audible autoplay; startMusic reports that honestly
-    // and leaves the floating Play control ready for the first visitor tap.
+    // Attempt audible playback immediately on page load. If browser policy
+    // blocks it, the first visitor interaction retries playback automatically.
     startMusic();
   </script>
 </body>
