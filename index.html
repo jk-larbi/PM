@@ -27,6 +27,47 @@
     @media(max-width:520px){.shell{width:calc(100% - 30px)}.masthead{height:60px}.masthead span:last-child{max-width:120px;text-align:right;font-size:.58rem}.cover h1{font-size:clamp(4rem,21vw,6.6rem)}.cover-art{width:87%}.cover-stamp{width:82px;left:-27px;font-size:.55rem}.clock{gap:4px}.unit{padding:16px 3px 12px}.unit small{font-size:.52rem;letter-spacing:.1em}.countdown{padding:26px 16px}.contents{margin-bottom:55px}.chapter{padding-bottom:62px}.awards,.scriptures{grid-template-columns:1fr}.memory-wall{grid-template-columns:repeat(2,1fr);gap:8px}.memory-wall figure{padding:6px 6px 30px}.memory-wall figcaption{font-size:.72rem}.remember{grid-template-columns:1fr}.sound-dock{right:10px;bottom:10px;gap:4px}.sound-button{padding:0 9px;font-size:.65rem}footer{font-size:.58rem;letter-spacing:.08em}}
     .film-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);gap:clamp(28px,7vw,84px);align-items:center;padding:20px 0 82px}.film-frame{position:relative;padding:12px;background:var(--cream);box-shadow:0 24px 60px rgba(49,32,51,.16);transform:rotate(-1deg);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}.film-frame:hover{transform:rotate(0) translateY(-5px);box-shadow:0 30px 70px rgba(49,32,51,.22)}.film-frame::before,.film-frame::after{content:'✳  ✳  ✳  ✳  ✳  ✳  ✳  ✳';display:block;overflow:hidden;color:var(--rose);font-size:.6rem;letter-spacing:.65em;white-space:nowrap;padding:0 0 8px}.film-frame::after{padding:8px 0 0}.film-frame video{display:block;width:100%;max-height:72vh;aspect-ratio:9/16;object-fit:cover;background:#251b29}.film-copy{max-width:440px}.film-copy h2{font:400 clamp(2.3rem,5vw,4.5rem)/1 var(--serif);letter-spacing:-.045em;color:var(--plum);margin:0 0 22px}.film-caption{font:italic 1.2rem/1.6 var(--serif);color:#70596f}.film-label{display:block;color:var(--berry);font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;margin-top:18px}@media(max-width:800px){.film-feature{grid-template-columns:1fr}.film-frame{width:min(100%,500px);margin:0 auto}.film-copy{order:-1;max-width:none}}@media(max-width:520px){.film-feature{gap:12px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    /* Mobile readability and non-obstructive soundtrack controls */
+    .memory-wall figcaption{color:#51314f;font-size:.94rem;font-weight:600;line-height:1.4}
+    .sound-dock.playing .sound-dot{background:var(--berry);box-shadow:0 0 0 4px rgba(167,73,105,.14)}
+    @media(max-width:800px){.shell{width:min(100% - 36px,680px)}.memory-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.memory-wall figure:nth-child(5n+1),.memory-wall figure:nth-child(5n+3){transform:none}.memory-wall figcaption{font-size:.98rem;padding:2px 4px}}
+    @media(max-width:520px){
+      html{scroll-padding-top:72px}
+      .shell{width:calc(100% - 32px)}
+      body{font-size:16px;line-height:1.7}
+      .masthead{height:auto;min-height:58px;gap:10px;padding:10px 0;font-size:.58rem;letter-spacing:.1em}
+      .brand{font-size:.96rem;letter-spacing:.03em}
+      .cover{padding:42px 0 50px}
+      .cover h1{font-size:clamp(3.5rem,18vw,5rem);line-height:.92;letter-spacing:-.065em}
+      .cover-intro{font-size:1.12rem;line-height:1.65}
+      .cover-art{width:calc(100% - 18px);transform:none}
+      .cover-art img{height:auto;min-height:0;aspect-ratio:4/5}
+      .cover-stamp{width:68px;left:7px;bottom:66px;font-size:.48rem;letter-spacing:.1em}
+      .chapter{padding-bottom:52px}
+      .chapter-label span:first-child{font-size:.66rem;letter-spacing:.12em}
+      .chapter h2,.film-copy h2{font-size:clamp(2.15rem,10vw,3rem);line-height:1.08}
+      .chapter .deck,.prose{font-size:1.08rem;line-height:1.75}
+      .memory-wall{grid-template-columns:1fr;gap:16px;margin-top:22px}
+      .memory-wall figure,.memory-wall figure:hover{padding:8px 8px 0;transform:none!important;will-change:auto}
+      .memory-wall img,.memory-wall figure:hover img{aspect-ratio:4/5;transform:none;filter:none}
+      .memory-wall figcaption{position:relative;inset:auto;display:block;min-height:58px;padding:12px 10px 14px;color:#51314f;font:600 1rem/1.45 var(--sans);text-align:center}
+      .memory-note{font-size:.9rem;line-height:1.6}
+      .contents{gap:18px;padding:14px 0;margin-bottom:54px;font-size:.66rem}
+      .clock{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+      .unit{padding:14px 2px 12px}
+      .digits{font-size:clamp(1.8rem,9vw,2.6rem)}
+      .unit small{font-size:.55rem;letter-spacing:.06em}
+      .sound-dock{right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:5px;padding:5px;border-radius:999px}
+      .sound-button,.sound-button.secondary{width:42px;height:42px;min-height:42px;padding:0;justify-content:center;border-radius:50%;font-size:0;letter-spacing:0}
+      #play-button::before{content:'♫';font-size:1.15rem}
+      #mute-button::before{content:'◖';font-size:1.05rem}
+      #mute-button[aria-pressed="true"]::before{content:'×';font-size:1.25rem}
+      .sound-state{gap:0}
+      .sound-state span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .sound-dot{width:6px;height:6px}
+      .sound-prompt{right:12px;bottom:68px;max-width:min(250px,calc(100vw - 24px))}
+      footer{flex-direction:column;font-size:.62rem;line-height:1.6}
+    }
   </style>
 </head>
 <body>
@@ -97,7 +138,7 @@
       <button class="surprise-action prank-return" id="prank-close" type="button">ALRIGHT, I'LL BE BACK 😂</button>
       <div class="prank-sprinkles" id="prank-sprinkles" aria-hidden="true"></div>
     </section>
-  </div>  <audio id="soundtrack" src="assets/2%20A%20Partnership%20With%20God.mp3" preload="metadata" loop></audio>
+  </div>  <audio id="soundtrack" src="assets/do-survive-mi-amore.mp3" preload="metadata" loop></audio>
   <div class="sound-prompt" id="sound-prompt" role="status">Your soundtrack is ready whenever you are.</div>
   <div class="sound-dock" id="sound-dock" aria-label="Soundtrack controls"><button class="sound-button" id="play-button" type="button" aria-label="Play soundtrack">♫ <span id="play-label">Play soundtrack</span></button><button class="sound-button secondary" id="mute-button" type="button" aria-label="Mute soundtrack" aria-pressed="false">Mute</button><span class="sound-state" id="sound-state" aria-live="polite"><i class="sound-dot" aria-hidden="true"></i><span id="state-label">Sound off</span></span></div>
 
