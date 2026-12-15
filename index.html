@@ -447,6 +447,10 @@
     },{once:true,passive:true}));
     audio.addEventListener('play',reflectAudio);audio.addEventListener('pause',reflectAudio);audio.addEventListener('volumechange',reflectAudio);audio.addEventListener('error',()=>{prompt.textContent='The soundtrack could not load. Please try opening the site again.';prompt.classList.add('show');stateLabel.textContent='Sound unavailable'});
     reflectAudio();
+    // Try to begin the supplied soundtrack as soon as the page opens.
+    // Browsers may block audible autoplay; startMusic reports that honestly
+    // and leaves the floating Play control ready for the first visitor tap.
+    startMusic();
   </script>
 </body>
 </html>
