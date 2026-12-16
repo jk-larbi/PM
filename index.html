@@ -234,7 +234,40 @@
       .sound-state{display:none}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.contents{scroll-snap-type:none}}
-</style>
+
+    /* Site-wide scroll polish: keep the document as the main scroll surface on every device. */
+    html{height:auto;min-height:100%;overflow-x:clip;overflow-y:auto;scroll-behavior:smooth;scroll-padding-block-start:clamp(64px,9vh,92px);-webkit-overflow-scrolling:touch}
+    body{height:auto;min-height:100vh;min-height:100svh;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto}
+    main{height:auto;min-height:0;overflow:visible}
+    section[id],article[id],[id].chapter{scroll-margin-block-start:clamp(64px,9vh,92px)}
+    .contents{scrollbar-width:thin;scrollbar-color:var(--rose) transparent;overscroll-behavior-inline:contain;touch-action:pan-x pan-y}
+    .contents a,.jump,.scene-next{scroll-margin-block-start:90px}
+    .post-credit-film,.prank-overlay,.cinema-overlay,.trailer-overlay,.photo-viewer,.dash-screen,.dash-reunion{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+    .post-credit-film{align-items:start;padding-top:max(76px,calc(env(safe-area-inset-top) + 64px));padding-bottom:max(30px,env(safe-area-inset-bottom))}
+    .post-credit-stage{width:min(760px,100%);max-height:none;min-height:calc(100svh - 150px);overflow:visible;justify-content:center;margin:auto;padding:22px 0 34px}
+    .post-credit-film.credits-finale .post-credit-stage{min-height:calc(100svh - 150px);gap:clamp(14px,3vh,26px)}
+    .post-credit-film.credits-finale .post-credit-stage h2.image-mask-title{width:max-content;max-width:100%;font:900 clamp(4.6rem,17vw,11.5rem)/.82 Arial,Helvetica,sans-serif;letter-spacing:-.075em;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-fill-color:transparent;background-image:url('assets/photos/5834501274353733414_121.jpg');background-size:cover;background-position:center 42%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 8px 18px rgba(212,180,119,.18));-webkit-text-stroke:1px rgba(244,223,182,.18);text-shadow:none}
+    .post-credit-film.credits-finale .post-credit-copy{max-width:620px;white-space:pre-line}
+    .post-credit-close{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+    .dash-screen,.dash-reunion{align-items:start;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+    .dash-card,.reunion-card{margin:auto;max-height:none}
+    .photo-viewer{align-content:center;padding-top:max(68px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+    .photo-viewer figure{max-height:none;min-width:0}
+    .photo-viewer img{max-height:calc(100svh - 190px);width:auto;object-fit:contain}
+    .prank-card,.cinema-card,.trailer-card{margin:auto;max-height:none}
+    @media(max-width:600px){
+      html{scroll-padding-block-start:72px}
+      .contents{max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}
+      .post-credit-film{padding-left:18px;padding-right:18px}
+      .post-credit-stage{min-height:calc(100svh - 132px);padding:20px 0 30px}
+      .post-credit-film.credits-finale .post-credit-stage h2.image-mask-title{font-size:clamp(4.1rem,19vw,7rem);letter-spacing:-.085em}
+      .post-credit-copy{line-height:1.65}
+      .photo-viewer{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;padding-left:8px;padding-right:8px}
+      .photo-viewer img{max-height:calc(100svh - 205px)}
+      .sound-dock{bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right))}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.contents{scroll-snap-type:none}}
+  </style>
 </head>
 <body>
   <div class="page-progress" aria-hidden="true"><span id="reading-progress"></span></div>
@@ -595,14 +628,14 @@
       {eyebrow:'A message from the producer',title:'MUMMY PRISCILLA, ONE MORE THING.',copy:'Thank you for being part of my life and for the warmth you bring into the lives around you. I hope you never forget that you are appreciated, celebrated, and deeply loved. This little production could never say it all, but every part of it was made with you in mind.',button:'THAT IS SO SWEET... ❤️'},
       {eyebrow:'A brief interruption 😂',title:'BUT PLEASE, DON’T LET THIS ENTER YOUR HEAD!',copy:'You have officially received a whole website, a countdown, a game, a reunion and a movie ending. At this point, even Netflix should be taking notes. 😂❤️ Now behave yourself, Mummy Priscilla. Grandpa Larbi has a reputation to protect.',button:'HEHEHE 😂'},
       {eyebrow:'A blessing for your new year',title:'MAY GOD KEEP YOU AND GUIDE YOU.',copy:'May the Lord bless you and keep you; may His face shine upon you and be gracious to you. May He give you peace, strength for every season, wisdom for every decision, and joy that remains even on ordinary days. May this new year be filled with His goodness. In Jesus’ name, Amen. ❤️',button:'AMEN. ❤️'},
-      {eyebrow:'The final frame',title:'THE PRISCILLA CHRONICLES',copy:'A SISTER. A FRIEND. A WHOLE CELEBRATION.\n\nSTARRING: MUMMY PRISCILLA\n\nA PRODUCTION BY: GRANDPA LARBI\n\nMADE WITH LOVE. KEPT IN THE HEART.\n\nTHANK YOU FOR WATCHING.',button:'CLOSE THE CREDITS'}
+      {eyebrow:'The final frame',title:'THE END',copy:'THE PRISCILLA CHRONICLES\n\nA SISTER. A FRIEND. A WHOLE CELEBRATION.\n\nSTARRING: MUMMY PRISCILLA\n\nA PRODUCTION BY: GRANDPA LARBI\n\nMADE WITH LOVE. KEPT IN THE HEART.\n\nTHANK YOU FOR WATCHING.',button:'CLOSE THE CREDITS'}
     ];
     function renderPostCreditStep(){
       const scene=postCreditScenes[postCreditStep];
       postCreditFilm.classList.toggle('credits-finale',postCreditStep===postCreditScenes.length-1);
       postCreditStage.innerHTML='';
       const eyebrow=document.createElement('p');eyebrow.className='post-credit-overline';eyebrow.textContent=scene.eyebrow;
-      const heading=document.createElement('h2');heading.id='post-credit-heading';heading.textContent=scene.title;
+      const heading=document.createElement('h2');heading.id='post-credit-heading';heading.textContent=scene.title;if(postCreditStep===postCreditScenes.length-1)heading.classList.add('image-mask-title');
       const copy=document.createElement('p');copy.className='post-credit-copy';copy.textContent=scene.copy;
       const next=document.createElement('button');next.className='post-credit-next';next.id='post-credit-next';next.type='button';next.textContent=scene.button;
       postCreditStage.append(eyebrow,heading,copy,next);
