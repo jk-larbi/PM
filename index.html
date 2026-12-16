@@ -553,7 +553,6 @@
     }
     const postCreditFilm=document.querySelector('#post-credit-film');
     const postCreditStage=document.querySelector('#post-credit-stage');
-    const postCreditNext=document.querySelector('#post-credit-next');
     const postCreditClose=document.querySelector('#post-credit-close');
     let postCreditStep=0;
     const postCreditScenes=[
@@ -571,7 +570,6 @@
       const copy=document.createElement('p');copy.className='post-credit-copy';copy.textContent=scene.copy;
       const next=document.createElement('button');next.className='post-credit-next';next.id='post-credit-next';next.type='button';next.textContent=scene.button;
       postCreditStage.append(eyebrow,heading,copy,next);
-      postCreditNext=next;
       next.addEventListener('click',()=>{
         if(postCreditStep===postCreditScenes.length-1){closePostCredit();return;}
         postCreditStep++;renderPostCreditStep();
