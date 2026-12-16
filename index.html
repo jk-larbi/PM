@@ -246,7 +246,7 @@
     .post-credit-film{align-items:start;padding-top:max(76px,calc(env(safe-area-inset-top) + 64px));padding-bottom:max(30px,env(safe-area-inset-bottom))}
     .post-credit-stage{width:min(760px,100%);max-height:none;min-height:calc(100svh - 150px);overflow:visible;justify-content:center;margin:auto;padding:22px 0 34px}
     .post-credit-film.credits-finale .post-credit-stage{min-height:calc(100svh - 150px);gap:clamp(14px,3vh,26px)}
-    .post-credit-film.credits-finale .post-credit-stage h2.image-mask-title{width:max-content;max-width:100%;font:900 clamp(4.6rem,17vw,11.5rem)/.82 Arial,Helvetica,sans-serif;letter-spacing:-.075em;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-fill-color:transparent;background-image:url('assets/photos/5834501274353733414_121.jpg');background-size:cover;background-position:center 42%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 8px 18px rgba(212,180,119,.18));-webkit-text-stroke:1px rgba(244,223,182,.18);text-shadow:none}
+    .post-credit-film.credits-finale .post-credit-stage{gap:clamp(10px,1.8vh,18px)}.post-credit-finale-photo{display:block;width:auto;max-width:min(100%,680px);height:auto;max-height:clamp(180px,39svh,390px);object-fit:contain;border:1px solid rgba(212,180,119,.55);padding:5px;background:rgba(255,255,255,.04);box-shadow:0 14px 42px rgba(0,0,0,.42)}.post-credit-film.credits-finale .post-credit-stage h2{font-size:clamp(2.2rem,8vw,5.4rem);letter-spacing:.16em;text-transform:uppercase;color:#e7c98f;text-shadow:0 4px 22px rgba(212,180,119,.16)}
     .post-credit-film.credits-finale .post-credit-copy{max-width:620px;white-space:pre-line}
     .post-credit-close{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
     .dash-screen,.dash-reunion{align-items:start;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
@@ -260,7 +260,7 @@
       .contents{max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}
       .post-credit-film{padding-left:18px;padding-right:18px}
       .post-credit-stage{min-height:calc(100svh - 132px);padding:20px 0 30px}
-      .post-credit-film.credits-finale .post-credit-stage h2.image-mask-title{font-size:clamp(4.1rem,19vw,7rem);letter-spacing:-.085em}
+      .post-credit-finale-photo{max-height:clamp(160px,34svh,290px)}
       .post-credit-copy{line-height:1.65}
       .photo-viewer{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;padding-left:8px;padding-right:8px}
       .photo-viewer img{max-height:calc(100svh - 205px)}
@@ -635,10 +635,13 @@
       postCreditFilm.classList.toggle('credits-finale',postCreditStep===postCreditScenes.length-1);
       postCreditStage.innerHTML='';
       const eyebrow=document.createElement('p');eyebrow.className='post-credit-overline';eyebrow.textContent=scene.eyebrow;
-      const heading=document.createElement('h2');heading.id='post-credit-heading';heading.textContent=scene.title;if(postCreditStep===postCreditScenes.length-1)heading.classList.add('image-mask-title');
+      const heading=document.createElement('h2');heading.id='post-credit-heading';heading.textContent=scene.title;
       const copy=document.createElement('p');copy.className='post-credit-copy';copy.textContent=scene.copy;
       const next=document.createElement('button');next.className='post-credit-next';next.id='post-credit-next';next.type='button';next.textContent=scene.button;
-      postCreditStage.append(eyebrow,heading,copy,next);
+      if(postCreditStep===postCreditScenes.length-1){
+        const photo=document.createElement('img');photo.className='post-credit-finale-photo';photo.src='assets/photos/5834501274353733414_121.jpg';photo.alt='A photograph from The Priscilla Chronicles';
+        postCreditStage.append(photo,eyebrow,heading,copy,next);
+      } else { postCreditStage.append(eyebrow,heading,copy,next); }
       next.addEventListener('click',()=>{
         if(postCreditStep===postCreditScenes.length-1){closePostCredit();return;}
         postCreditStep++;renderPostCreditStep();
