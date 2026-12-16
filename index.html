@@ -197,6 +197,7 @@
     @media(max-width:520px){.dash-card{padding:17px 12px}.dash-instructions{font-size:.82rem}.dash-hud{font-size:.62rem}.reunion-art{height:125px}}
     @media(prefers-reduced-motion:reduce){.reunion-art span,.reunion-card{animation:none!important}}
 
+    .dash-preview-label{margin:0 0 10px;padding:7px 10px;border:1px dashed #D4B477;border-radius:999px;color:#8E6C23;font-size:10px;font-weight:800;letter-spacing:.12em;text-align:center}
 </style>
 </head>
 <body>
@@ -266,6 +267,7 @@
 
     <section class="dash-screen" id="priscilla-dash" hidden aria-labelledby="dash-title">
       <div class="dash-card">
+        <p class="dash-preview-label" id="dash-preview-label" hidden>GRANDPA PREVIEW MODE · TESTING ONLY</p>
         <p class="dash-kicker">A tiny birthday adventure · Grandpa Larbi's challenge</p>
         <h2 id="dash-title">RACE TO GRANDPA! 💗</h2>
         <p class="dash-instructions">Mummy Priscilla, I'm waiting at the finish line! Jump over the little bumps and come give me that hug. 😂</p>
@@ -507,8 +509,10 @@
       }
       edition.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'center'});
     }
+    const isGrandpaPreview = new URLSearchParams(window.location.search).get('preview') === 'grandpa';
+
     function unlockBirthday() {
-      if (Date.now() < TARGET) { showPrank(); return; }
+      if (Date.now() < TARGET && !isGrandpaPreview) { showPrank(); return; }
       document.querySelector('#surprise').hidden = true;
       startPriscillaDash();
     }
@@ -584,6 +588,7 @@
     function jumpDash(){if(!dashRunning)return;dashJumpUntil=performance.now()+650}
     function startPriscillaDash(){
       dashScreen.hidden=false;document.querySelector('#dash-reunion').hidden=true;
+      document.querySelector('#dash-preview-label').hidden = !isGrandpaPreview;
       dashRunning=true;dashStart=performance.now();dashJumpUntil=0;dashProgress.style.width='0%';dashDistance.textContent='Journey: 0%';
       cancelAnimationFrame(dashFrame);dashFrame=requestAnimationFrame(drawDash);
     }
