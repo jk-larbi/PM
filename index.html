@@ -509,7 +509,7 @@
       }
       edition.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'center'});
     }
-    const isGrandpaPreview = new URLSearchParams(window.location.search).get('preview') === 'grandpa';
+    const isGrandpaPreview = /(?:^|[?&])preview=grandpa(?:&|$)/i.test(window.location.search) || /(?:^|[?&])grandpa-preview=1(?:&|$)/i.test(window.location.search);
 
     function unlockBirthday() {
       if (Date.now() < TARGET && !isGrandpaPreview) { showPrank(); return; }
@@ -700,6 +700,13 @@
     // Attempt audible playback immediately on page load. If browser policy
     // blocks it, the first visitor interaction retries playback automatically.
     startMusic();
+
+    // A preview link launches the game immediately, avoiding the date-locked
+    // surprise button and making the test flow unambiguous.
+    if (isGrandpaPreview) {
+      document.querySelector('#surprise').hidden = true;
+      startPriscillaDash();
+    }
   </script>
 </body>
 </html>
