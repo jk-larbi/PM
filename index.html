@@ -184,7 +184,7 @@
     .dash-hint{margin:10px 0 0;color:#cdb9cc;font-size:.72rem}
     .dash-reunion{position:fixed;z-index:121;inset:0;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at center,#81556f,#2d2037 75%);text-align:center}
     .reunion-card{width:min(620px,100%);padding:clamp(24px,5vw,44px);background:#fff8ef;color:#51314f;box-shadow:0 25px 80px #160d1e99;animation:reunionPop .7s ease both}
-    .reunion-art{height:155px;display:flex;align-items:center;justify-content:center;gap:0;font-size:clamp(4.2rem,15vw,7rem);filter:drop-shadow(0 8px 5px #51314f20)}
+    .reunion-art{position:relative;height:155px;display:flex;align-items:center;justify-content:center;gap:0;font-size:clamp(4.2rem,15vw,7rem);filter:drop-shadow(0 8px 5px #51314f20)}.reunion-art::after{content:'🫂';position:absolute;left:50%;top:50%;font-size:clamp(5rem,17vw,7.5rem);opacity:0;transform:translate(-50%,-42%) scale(.5);animation:hugReveal .65s 1s ease-out forwards}.reunion-art .hug-left,.reunion-art .hug-right{animation-fill-mode:forwards}.reunion-art .hug-left{animation:runToRight .9s ease-in forwards,fadeForHug .25s 1s forwards}.reunion-art .hug-right{animation:runToLeft .9s ease-in forwards,fadeForHug .25s 1s forwards}@keyframes hugReveal{to{opacity:1;transform:translate(-50%,-42%) scale(1)}}@keyframes fadeForHug{to{opacity:0}}
     .reunion-art .hug-left{animation:runToRight .9s ease-in forwards}
     .reunion-art .hug-right{animation:runToLeft .9s ease-in forwards}
     .reunion-heart{position:absolute;font-size:2rem;animation:heartPop 1.3s ease-out infinite}
